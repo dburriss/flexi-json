@@ -43,4 +43,4 @@ match JsonValue.TryParseResult "{\"a\": }" with
 | Ok _ -> ()
 ```
 
-See the [README](https://github.com/dburriss/flexi-json#readme) for the full API tour.
+See the [documentation](https://github.com/dburriss/flexi-json#documentation) for guides and the API reference.
