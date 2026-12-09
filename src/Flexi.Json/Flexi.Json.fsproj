@@ -7,7 +7,7 @@
     <RootNamespace>Flexi.Json</RootNamespace>
     <AssemblyName>Flexi.Json</AssemblyName>
     <Description>Dependency-free, Fable-safe, position-aware untyped JSON document API (strict RFC 8259): a JsonValue union you can pattern match, Parse, ToString, source positions and AsInteger()-style accessors. Works under Fable (JS and Python) and Native AOT.</Description>
-    <Version>0.2.1</Version>
+    <Version>0.3.0</Version>
     <Authors>Devon Burriss</Authors>
     <Title>Flexi.Json</Title>
     <Copyright>Copyright © 2026 Devon Burriss</Copyright>
@@ -17,10 +17,14 @@
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageTags>fsharp json parser fable aot</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageReleaseNotes>The packed FSharp.Core dependency is now an explicit 8.0.403 minimum instead of the SDK default (0.2.0 accidentally required 11.0.101).</PackageReleaseNotes>
+    <PackageReleaseNotes>Built with `--reflectionfree`, so Native AOT apps no longer get `IL2104`/`IL3053` from FSharp.Core just for constructing a `JsonValue`. Previously the compiler emitted `__DebugDisplay` (`sprintf "%+A"`) on every union and record, which kept FSharp.Core's reflection-based formatting alive in the published app.
+The default `ToString()` of `Pos`, `Span`, `JsonParseError` and `JsonParsed` (records with no custom `ToString`) is now a compact single-line form without quoted strings, instead of the multi-line `%A` layout. `JsonValue.ToString()` (JSON text) is unchanged.</PackageReleaseNotes>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
     <IsAotCompatible Condition="'$(TargetFramework)' != 'netstandard2.0'">true</IsAotCompatible>
+    <!-- Without this the compiler emits __DebugDisplay (sprintf "%+A") on every union and record, which drags
+         FSharp.Core printf/reflection into any Native AOT app that uses a value (IL2104/IL3053). -->
+    <OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
   </PropertyGroup>
   <ItemGroup>
     <None Include="..\..\NUGET.md" Pack="true" PackagePath="README.md" Condition="Exists('..\..\NUGET.md')" />

@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-09
+
+### Fixed
+
+- Built with `--reflectionfree`, so Native AOT apps no longer get `IL2104`/`IL3053` from FSharp.Core just for constructing a `JsonValue`. Previously the compiler emitted `__DebugDisplay` (`sprintf "%+A"`) on every union and record, which kept FSharp.Core's reflection-based formatting alive in the published app.
+
+### Changed
+
+- The default `ToString()` of `Pos`, `Span`, `JsonParseError` and `JsonParsed` (records with no custom `ToString`) is now a compact single-line form without quoted strings, instead of the multi-line `%A` layout. `JsonValue.ToString()` (JSON text) is unchanged.
+
 ## [0.2.1] - 2026-11-17
 
 ### Fixed
